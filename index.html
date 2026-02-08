@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Assignment → Date</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@600&family=Fredoka:wght@600&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{overflow:hidden;}
+
+.screen{
+  display:none;
+  height:100vh;
+  width:100vw;
+  position:relative;
+  text-align:center;
+  padding-top:140px;
+}
+.active{display:block;}
+
+h1{
+  font-size:52px;
+  z-index:2;
+  position:relative;
+}
+button{
+  font-size:22px;
+  padding:14px 34px;
+  border:none;
+  border-radius:14px;
+  cursor:pointer;
+  margin:15px;
+  z-index:2;
+  position:relative;
+  background:#ff5c8a;
+  color:white;
+}
+
+/* floating emoji stickers */
+.sticker{
+  position:absolute;
+  font-size:42px;
+  opacity:0.95;
+}
+
+/* page themes */
+#s1{background:linear-gradient(135deg,#fff0f6,#ffe3ec);font-family:Pacifico;}
+#s2{background:linear-gradient(135deg,#e0fbfc,#cdb4db);font-family:Fredoka;}
+#s3{background:linear-gradient(135deg,#ffe5ec,#ffc8dd);font-family:Poppins;}
+#s4{background:linear-gradient(135deg,#e7c6ff,#d0f4de);font-family:Pacifico;}
+
+#noBtn{position:absolute;}
+</style>
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div id="s1" class="screen active">
+  <div class="sticker" style="top:30px;left:50px;">✨</div>
+  <div class="sticker" style="bottom:90px;right:80px;">🎀</div>
+  <div class="sticker" style="top:220px;right:140px;">💗</div>
+  <div class="sticker" style="bottom:160px;left:160px;">🧁</div>
+
+  <h1>Let’s give you an assignment 💌</h1>
+  <button onclick="go('s2')">Let’s gooo 🚀</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="s2" class="screen">
+  <div class="sticker" style="top:60px;left:90px;">🌸</div>
+  <div class="sticker" style="bottom:120px;right:120px;">🧸</div>
+  <div class="sticker" style="top:260px;right:40px;">💫</div>
+  <div class="sticker" style="bottom:200px;left:240px;">🍭</div>
+
+  <h1>Choose one again 😼</h1>
+  <button onclick="go('s3')">Okayyy 💖</button>
+</div>
+
+<!-- PROPOSAL SCREEN -->
+<div id="s3" class="screen">
+  <!-- chaos but cute -->
+  <div class="sticker" style="top:30px;left:40px;">🧸</div>
+  <div class="sticker" style="top:80px;right:120px;">🌹</div>
+  <div class="sticker" style="bottom:70px;left:120px;">🍫</div>
+  <div class="sticker" style="bottom:90px;right:160px;">🎀</div>
+  <div class="sticker" style="top:200px;left:220px;">💝</div>
+  <div class="sticker" style="top:260px;right:40px;">🤍🌹</div>
+  <div class="sticker" style="bottom:220px;right:60px;">🍓</div>
+  <div class="sticker" style="bottom:260px;left:40px;">💌</div>
+
+  <h1>
+    You walked in & ruined my focus 😤<br>
+    now you owe me a date 💐<br>
+    let’s go out? 💞
+  </h1>
+
+  <button onclick="go('s4')">Sureee 💖</button>
+  <button id="noBtn">Nope 🙄</button>
+</div>
+
+<!-- FINAL -->
+<div id="s4" class="screen">
+  <div class="sticker" style="top:60px;left:120px;">🎉</div>
+  <div class="sticker" style="bottom:120px;right:160px;">💐</div>
+  <div class="sticker" style="top:240px;right:80px;">✨</div>
+  <div class="sticker" style="bottom:260px;left:60px;">🥂</div>
+
+  <h1>
+    Congratulationsss 🎊<br>
+    Best of luck for the date 💕
+  </h1>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const noBtn=document.getElementById("noBtn");
+function move(){
+  noBtn.style.left=Math.random()*(innerWidth-140)+"px";
+  noBtn.style.top=Math.random()*(innerHeight-100)+"px";
+}
+noBtn.addEventListener("mouseover",move);
+noBtn.addEventListener("click",move);
+</script>
+
+</body>
+</html>
